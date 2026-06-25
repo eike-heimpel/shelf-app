@@ -1,0 +1,115 @@
+"""Normalization maps for genres and countries from Wikidata labels."""
+
+GENRE_NORMALIZE: dict[str, str] = {
+    "action film": "action",
+    "adventure film": "adventure",
+    "animated film": "animation",
+    "animation": "animation",
+    "comedy film": "comedy",
+    "comedy": "comedy",
+    "crime film": "crime",
+    "crime fiction film": "crime",
+    "documentary film": "documentary",
+    "documentary": "documentary",
+    "drama film": "drama",
+    "drama": "drama",
+    "family film": "family",
+    "fantasy film": "fantasy",
+    "fantasy": "fantasy",
+    "historical film": "history",
+    "horror film": "horror",
+    "horror": "horror",
+    "musical film": "music",
+    "musical": "music",
+    "mystery film": "mystery",
+    "romance film": "romance",
+    "romantic comedy": "romance",
+    "science fiction film": "sci-fi",
+    "thriller film": "thriller",
+    "thriller": "thriller",
+    "war film": "war",
+    "western film": "western",
+    "western": "western",
+    "biographical film": "drama",
+    "noir film": "crime",
+    "film noir": "crime",
+    "slasher film": "horror",
+    "zombie film": "horror",
+    "superhero film": "action",
+    "martial arts film": "action",
+    "spy film": "thriller",
+    "psychological thriller": "thriller",
+    "romantic drama": "romance",
+    "coming-of-age film": "drama",
+    "sports film": "drama",
+    "heist film": "crime",
+    "disaster film": "action",
+    "christmas film": "family",
+}
+
+COUNTRY_NORMALIZE: dict[str, str] = {
+    "United States of America": "US",
+    "United States": "US",
+    "United Kingdom": "UK",
+    "France": "FR",
+    "Germany": "DE",
+    "Japan": "JP",
+    "South Korea": "KR",
+    "Italy": "IT",
+    "Spain": "ES",
+    "Canada": "CA",
+    "Australia": "AU",
+    "India": "IN",
+    "People's Republic of China": "CN",
+    "China": "CN",
+    "Brazil": "BR",
+    "Mexico": "MX",
+    "New Zealand": "NZ",
+    "Sweden": "SE",
+    "Denmark": "DK",
+    "Norway": "NO",
+    "Hong Kong": "HK",
+    "Taiwan": "TW",
+    "Argentina": "AR",
+    "Ireland": "IE",
+    "Belgium": "BE",
+    "Netherlands": "NL",
+    "Poland": "PL",
+    "Russia": "RU",
+    "Soviet Union": "RU",
+    "Thailand": "TH",
+    "Switzerland": "CH",
+    "Austria": "AT",
+    "Czech Republic": "CZ",
+    "Czechoslovakia": "CZ",
+    "Hungary": "HU",
+    "Finland": "FI",
+    "Portugal": "PT",
+    "Greece": "GR",
+    "Turkey": "TR",
+    "Israel": "IL",
+    "South Africa": "ZA",
+    "Singapore": "SG",
+    "Philippines": "PH",
+    "Indonesia": "ID",
+    "Malaysia": "MY",
+    "Vietnam": "VN",
+    "West Germany": "DE",
+    "East Germany": "DE",
+    "Iran": "IR",
+}
+
+
+def normalize_genre(genre: str) -> str | None:
+    """Normalize a Wikidata genre label to canonical form."""
+    return GENRE_NORMALIZE.get(genre.lower())
+
+
+def normalize_country(country: str) -> str:
+    """Normalize a Wikidata country label to 2-letter code."""
+    return COUNTRY_NORMALIZE.get(country, country[:2].upper())
+
+
+def get_decade(year: int) -> str:
+    """Convert year to decade string (e.g., 2009 -> '2000s')."""
+    return f"{(year // 10) * 10}s"

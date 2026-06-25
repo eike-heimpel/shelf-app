@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg: hsl(36 28% 93%);       /* Deepened by 4% for "paper" feel */
+  --color-surface: hsl(36 25% 97%);  /* Lightened for contrast against bg */
+  --color-surface2: hsl(36 20% 90%); /* Darkened slightly */
+  --color-text: hsl(36 10% 15%);     /* Very dark brown/grey */
+  --color-muted: hsl(36 8% 42%);     /* Darkened by 3% for better readability */
+  --color-faint: hsl(36 10% 58%);    /* Darkened by 7% for daylight readability */
+  --color-border: hsl(36 15% 85%);
+  --color-accent: hsl(20 45% 48%);   /* Terracotta */
+  --color-accent2: hsl(210 40% 92%);
+  --color-danger: hsl(0 60% 45%);
+
+  /* Border Radius */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Box Shadows */
+  --shadow-soft: 0 8px 30px rgba(0,0,0,0.06);
+}
+
+/* Background gradient for depth */
+body {
+  background: linear-gradient(
+    to bottom,
+    hsl(36 30% 95%) 0%,
+    hsl(36 28% 93%) 50%,
+    hsl(36 26% 91%) 100%
+  );
+  min-height: 100vh;
+}
+
+/* Ultra-subtle grain texture for tactile feel */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+/* Spine mark - signature brand element */
+.spine-mark {
+  height: 2rem;           /* 32px */
+  width: 3px;             /* Increased from 2px for more presence */
+  border-radius: 2px;     /* Subtle rounded, not fully round */
+  opacity: 0.9;           /* Increased from 0.8 for more confidence */
+  position: relative;
+  transition: all 0.15s ease-out;
+}
+
+/* Subtle notch at top - the signature detail */
+.spine-mark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: inherit;
+  opacity: 0.6;
+  border-radius: 1px 1px 0 0;
+}
+
+/* Hover state for interactive tiles */
+button:hover .spine-mark {
+  width: 4px;
+  opacity: 1;
+}
+
+/* Enhanced "seen" state */
+.spine-mark[data-state="seen"] {
+  box-shadow: 0 0 0 0.5px hsl(20 45% 48% / 0.2);
+}
+
+/* Paper pill - unified badge/pill component */
+.paper-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  background: hsl(36 32% 92%);
+  border: 1px solid hsl(36 15% 85% / 0.5);
+  color: hsl(36 10% 25%);
+  white-space: nowrap;
+}
+
+/* Muted variant for secondary pills like "+X more" */
+.paper-pill-muted {
+  color: hsl(36 8% 50%);
+}
+
+/* Label variant for FORMING, status labels */
+.paper-pill-label {
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: hsl(36 8% 42%);
+}
+
+/* Status pill base */
+.paper-pill-status {
+  padding: 0.125rem 0.5rem;
+}
+
+/* Seen status - slightly darker/warmer fill */
+.paper-pill-status-seen {
+  background: hsl(36 35% 88%);
+  color: hsl(36 12% 20%);
+}
+
+/* Tab variant for filter tabs */
+.paper-pill-tab {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+
+.paper-pill-tab:hover {
+  background: hsl(36 28% 89%);
+}
+
+/* Active tab - darker border, subtle fill change */
+.paper-pill-tab-active {
+  background: hsl(36 30% 88%);
+  border-color: hsl(36 10% 45%);
+  color: hsl(36 10% 15%);
+  font-weight: 600;
+}
+
+/* Verb tag for A/B comparison cards */
+.verb-tag {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: hsl(36 32% 92%);
+  border: 1px solid hsl(36 15% 85% / 0.5);
+  color: hsl(36 10% 40%);
+  pointer-events: none;
+}
+
+/* Sheet backdrop - light overlay for bottom sheets */
+.sheet-backdrop {
+  background: hsl(36 28% 93% / 0.6);
+}
+
+/* Custom Utilities if needed, or keeping variables for direct usage if desired */
+
+/* Animated ellipsis for loading states */
+@keyframes ellipsis {
+  0% { content: '.'; }
+  33% { content: '..'; }
+  66% { content: '...'; }
+}
+
+.animate-ellipsis::after {
+  content: '.';
+  animation: ellipsis 1.2s infinite;
+}
+:root {
+  --bg: 36 33% 97%;
+  --surface: 36 25% 94%;
+  --surface-2: 36 18% 90%;
+  --text: 222 25% 12%;
+  --muted: 222 10% 45%;
+  --faint: 222 10% 65%;
+  --border: 222 10% 84%;
+  --accent: 210 40% 38%;
+  --accent-2: 210 40% 92%;
+  --danger: 0 60% 45%;
+}
